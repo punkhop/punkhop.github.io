@@ -229,7 +229,9 @@
       if (e.doorsOpenTime) o.doorTime = e.doorsOpenTime;
       if (e.minPrice != null) o.offers = { '@type': 'Offer', url: href(e), price: String(e.minPrice), priceCurrency: 'USD',
         availability: s.sold ? 'https://schema.org/SoldOut' : s.open ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
-        validFrom: firstSale(e) || e.createdAt };
+        // Never left out: Google flags an Offer with no validFrom (Search Console, 2026-12-09). With no sales start
+        // and no created date, a show on sale now is on sale from today.
+        validFrom: firstSale(e) || e.createdAt || e.publicationDateTime || new Date().toISOString() };
       var who = (e.performers || []).map(function (p) { return p.displayName; }).filter(Boolean);
       if (who.length) o.performer = who.map(function (n) { return { '@type': 'Person', name: n }; });
       return o;
