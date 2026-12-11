@@ -235,9 +235,11 @@
         // and no created date, a show on sale now is on sale from today.
         validFrom: firstSale(e) || e.createdAt || e.publicationDateTime || new Date().toISOString() };
       var who = (e.performers || []).map(function (p) { return p.displayName; }).filter(Boolean);
-      // A show with no lineup yet still has its host: Google flags an Event with no performer (Search Console, 2026-12-10).
-      if (!who.length) who = ['Peet Guercio'];
-      if (who.length) o.performer = who.map(function (n) { return { '@type': 'Person', name: n }; });
+
+      // A show with no lineup booked yet is still the Jetpack showcase: Google flags an Event with no performer
+      // (Search Console, 2026-12-10). There is no host to name.
+      o.performer = who.length ? who.map(function (n) { return { '@type': 'Person', name: n }; })
+        : [{ '@type': 'PerformingGroup', name: 'Jetpack Comedy', url: 'https://jetpackcomedy.com/' }];
       return o;
     });
     if (!items.length) return;
