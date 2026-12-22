@@ -9,6 +9,7 @@ The live marketing site at jetpackcomedy.com. Static HTML/CSS/JS deployed to Git
 | File | Purpose |
 |------|---------|
 | `index.html` | The landing page (2026-10 redesign): lights-first hero intro, next-show ticket card, upcoming shows, About photos fading through, reviews, FAQ, find us, sticky phone buy bar, Schema.org rich snippets. Ships Meta Pixel + GA4. |
+| `stand-up.html` | Where the Google search ad lands (jetpackcomedy.com/stand-up, 2026-12): the home page's own parts in a shorter order, no menu, no intro, `noindex`. Its copy is a second copy of the home page's reviews, FAQ and location: change both. |
 | `site.css` / `site.js` | The one stylesheet and the one script (intro, gliding scroll, Micdrop slots, buy bar, menu, FAQ, GA4 ticket event). |
 | `og-image.jpg`, `og-video.mp4` | Link previews. iMessage plays the MP4 (the intro filmed at 1200 × 630, muted, looping); every other app shows the JPG. Re-film after any intro change with `~/sync/memory/sessions/2026-10-23-jetpack-og-video/film.cjs`. |
 | `images/intro/` | The sign masks the intro lights the LED sign with. |
