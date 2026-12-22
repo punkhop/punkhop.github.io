@@ -258,6 +258,7 @@ em { font-style: normal; color: var(--red); }
 .a-room-txt { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; align-items: start; }
 .a-room-txt h2 { grid-row: span 2; }
 .a-rev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+@media (min-width: 901px) { .a-rev-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 900px) {
   .a-hero { padding: 0 0 48px; }
   .a-hero-media { position: relative; width: auto; height: min(46vh, 420px); }
