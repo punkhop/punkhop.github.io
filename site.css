@@ -418,6 +418,16 @@ html.lenis, html.lenis body { height: auto; }
   .a-hero-copy h1 { font-size: 44px; }
 }
 
+/* Who's played Jetpack, on the home page: six across, three on a phone */
+.s-faces { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 24px; }
+.s-faces figure { margin: 0; }
+.s-faces img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: #1a1314; }
+.s-faces figcaption { margin-top: 8px; font-size: 15px; font-weight: 600; }
+@media (max-width: 900px) {
+  .s-faces { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .s-faces figcaption { font-size: 13px; }
+}
+
 /* comedians page */
 .c-h1 { font-size: 56px; line-height: 1.02; letter-spacing: -.035em; font-weight: 800; margin-bottom: 14px; text-wrap: balance; }
 .c-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin: 40px 0 72px; }
